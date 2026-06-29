@@ -1,0 +1,64 @@
+# =============================================================
+#  Weather Data Logger — .gitignore
+#  Keeps secrets, generated files, and local tooling out of git
+# =============================================================
+
+# ── Virtual Environment ───────────────────────────────────────
+venv/
+env/
+.venv/
+ENV/
+
+# ── Python Cache & Bytecode ───────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.so
+
+# ── Credential & Config Files ─────────────────────────────────
+weather_config.json
+.env
+.env.*
+secrets.json
+
+# ── Generated / Exported Files ────────────────────────────────
+weather_history.txt
+*.log
+
+# ── Distribution / Packaging ─────────────────────────────────
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ── Testing & Coverage ────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── IDE — VS Code ─────────────────────────────────────────────
+.vscode/
+
+# ── IDE — JetBrains (PyCharm, etc.) ──────────────────────────
+.idea/
+*.iml
+*.iws
+
+# ── IDE — Sublime Text ────────────────────────────────────────
+*.sublime-project
+*.sublime-workspace
+
+# ── OS Generated Files ────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini

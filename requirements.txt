@@ -1,0 +1,8 @@
+# Weather Data Logger — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# HTTP requests to WeatherAPI.com
+requests>=2.28.0
+
+# MySQL / MariaDB connector (PDBC)
+mysql-connector-python>=8.0.0
