@@ -410,3 +410,45 @@ This project is licensed under the [MIT License](LICENSE).
 
 - Weather data provided by [WeatherAPI.com](https://www.weatherapi.com/)
 - Database connectivity via [mysql-connector-python](https://pypi.org/project/mysql-connector-python/)
+# Weather Data Logger System - Phase 2
+
+## Objective
+A Python application that retrieves weather data from WeatherAPI, validates it using Regular Expressions (Regex), and stores valid records in MySQL using Python Database Connectivity (PDBC).
+
+## Technologies Used
+- Python
+- Requests
+- Regex
+- MySQL
+- mysql-connector-python
+
+## Features
+- Get current weather by city
+- Display weather information
+- Regex validation for:
+  - City
+  - Country
+  - Temperature
+  - Humidity
+  - Wind Speed
+  - Weather Condition
+- Validation Report
+- Prevent invalid database inserts
+- Store weather history in MySQL
+- View weather history
+- Search weather history
+- Statistics dashboard
+- Export weather history
+- Validation log generation
+
+## Database
+Database: weather_db
+
+Table: weather_reports
+
+## Run
+
+```bash
+pip install -r requirements.txt
+python weather_app.py
+```

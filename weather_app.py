@@ -7,10 +7,43 @@ Description: Retrieves current weather details from WeatherAPI.com, logs each
              console interface with history, statistics, export, and deletion tools.
 """
 
+from dataclasses import fields
+from dataclasses import fields
 import os
 import sys
 import json
 import datetime
+import re
+
+failed_validations = 0
+
+def validate_city(city):
+    return bool(re.fullmatch(r"^[A-Za-z]+(?:[ .][A-Za-z]+)*$", city))
+
+def validate_country(country):
+    return bool(re.fullmatch(r"^[A-Za-z]+(?:[ ][A-Za-z]+)*$", country))
+
+def validate_temperature(temp):
+    return bool(re.fullmatch(r"^-?\d+(\.\d+)?$", str(temp)))
+
+def validate_humidity(humidity):
+    return bool(re.fullmatch(r"^\d+$", str(humidity)))
+
+def validate_wind_speed(speed):
+    return bool(re.fullmatch(r"^\d+(\.\d+)?$", str(speed)))
+
+def validate_condition(condition):
+    return bool(re.fullmatch(r"^[A-Za-z]+(?:[ ][A-Za-z]+)*$", condition))
+
+def validate_weather_data(fields):
+    return (
+        validate_city(fields["city"]) and
+        validate_country(fields["country"]) and
+        validate_temperature(fields["temperature"]) and
+        validate_humidity(fields["humidity"]) and
+        validate_wind_speed(fields["wind_speed"]) and
+        validate_condition(fields["condition"])
+    )
 
 # ==========================================
 # Graceful Dependency Check
@@ -814,9 +847,39 @@ def check_weather_flow(config):
     fields = extract_weather_fields(weather_data)
     display_weather_report(fields)
 
-    print("\n  Saving to database...")
-    if insert_weather_data(config, weather_data):
-        print("  [Success] Weather record logged successfully.")
+    print("\nValidation Report")
+
+    print("City Validation        :", "Passed" if validate_city(fields["city"]) else "Failed")
+    print("Country Validation     :", "Passed" if validate_country(fields["country"]) else "Failed")
+    print("Temperature Validation :", "Passed" if validate_temperature(fields["temperature"]) else "Failed")
+    print("Humidity Validation    :", "Passed" if validate_humidity(fields["humidity"]) else "Failed")
+    print("Wind Speed Validation  :", "Passed" if validate_wind_speed(fields["wind_speed"]) else "Failed")
+    print("Condition Validation   :", "Passed" if validate_condition(fields["condition"]) else "Failed")
+
+    global failed_validations
+
+    print("\nSaving to database...")
+    with open("validation_log.txt", "a") as file:
+
+        file.write(f"{datetime.datetime.now()}\n")
+        file.write(f"{fields['city']}\n")
+
+        if validate_weather_data(fields):
+            file.write("PASSED\n\n")
+        else:
+            file.write("FAILED\n\n")
+
+    if validate_weather_data(fields):
+
+        if insert_weather_data(config, weather_data):
+            print("Weather record logged successfully.")
+
+    else:
+
+        failed_validations += 1
+
+    print("Validation Failed")
+    print("Record Not Saved")
 
 
 # ==========================================
@@ -946,7 +1009,8 @@ def handle_menu_choice(choice, config):
     elif choice == "8":
         export_history(config)
     elif choice == "10":
-        print("\n  Thank you for using Weather Data Logger System. Goodbye!\n")
+        print(f"\nTotal Failed Validations: {failed_validations}")
+        print("\nThank you for using Weather Data Logger System. Goodbye!\n")
         return False
     elif not _dispatch_view_options(choice, config):
         print("\n  [Invalid Selection] Please choose a number between 1 and 10.")
