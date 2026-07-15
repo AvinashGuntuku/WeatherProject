@@ -6,3 +6,16 @@ requests>=2.28.0
 
 # MySQL / MariaDB connector (PDBC)
 mysql-connector-python>=8.0.0
+
+Flask==3.0.3
+Flask-Login==0.6.3
+mysql-connector-python==8.4.0
+python-dotenv==1.0.1
+requests==2.32.3
+Werkzeug==3.0.3
+
+# --- Added for the Django WeatherAPI web application ---
+Django==5.1.15
+mysql-connector-python==9.1.0
+python-dotenv==1.0.1
+requests==2.32.3

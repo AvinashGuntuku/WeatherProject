@@ -1,0 +1,33 @@
+{% extends 'weather/base.html' %}
+
+{% block title %}Login | Weather Forecast App{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card auth-card shadow-sm">
+        <div class="card-body p-4">
+            <h3 class="card-title text-center mb-4">Login</h3>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+                    {{ form.password }}
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+
+            <p class="text-center mt-3 mb-0">
+                Don't have an account? <a href="{% url 'register' %}">Sign up here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
